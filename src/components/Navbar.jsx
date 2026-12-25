@@ -1,31 +1,29 @@
+
 import React, { useState } from "react";
-import { Menu, Phone, TestTube2, X } from "lucide-react";
+import { Menu, Phone, TestTube2, X, LogOut } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
-  // links array
+  const handleLogout = () => {
+    localStorage.removeItem("currentUser");
+    setIsOpen(false);
+    navigate("/");
+  };
+
   const navLinks = [
-    {
-      name: "Home",
-      href: "#",
-    },
-
-    {
-      name: "About Us",
-      href: "#about",
-    },
-    {
-      name: "Booking",
-      href: "#booking",
-    },
+    { name: "Home", href: "#" },
+    { name: "About Us", href: "#about" },
+    { name: "Booking", href: "#booking" },
   ];
+
   return (
     <nav className="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          {/* Logo section */}
           <a href="#">
             <div className="flex items-center gap-2 cursor-pointer">
               <div className="bg-[#b91c1c] p-2 rounded-lg text-white">
@@ -41,7 +39,7 @@ const Navbar = () => {
               </div>
             </div>
           </a>
-          {/* Desktop navigation */}
+
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <a
@@ -52,7 +50,7 @@ const Navbar = () => {
                 {link.name}
               </a>
             ))}
-            {/* call button */}
+
             <a
               href="tel:9437093627"
               className="flex items-center gap-2 bg-[#b91c1c] text-white px-5 py-2.5 rounded-full font-semibold shadow-lg hover:bg-red-800 transition-transform transform hover:scale-105"
@@ -60,8 +58,16 @@ const Navbar = () => {
               <Phone size={18} />
               <span>94370-93627</span>
             </a>
+
+            <button
+              onClick={handleLogout}
+              className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-full font-semibold transition"
+            >
+              <LogOut size={18} />
+              Logout
+            </button>
           </div>
-          {/* mobile menu button */}
+
           <div className="md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -72,7 +78,7 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-      {/* mobile menu dropdown (animated) */}
+
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -92,12 +98,22 @@ const Navbar = () => {
                   {link.name}
                 </a>
               ))}
+
               <a
                 href="tel:9437093627"
                 className="flex items-center justify-center gap-2 bg-[#b91c1c] text-white px-4 py-3 rounded-lg font-bold mt-4"
               >
-                <Phone size={20} Call Now />
+                <Phone size={20} />
+                Call Now
               </a>
+
+              <button
+                onClick={handleLogout}
+                className="flex items-center justify-center gap-2 w-full bg-red-600 hover:bg-red-700 text-white px-4 py-3 rounded-lg font-bold"
+              >
+                <LogOut size={20} />
+                Logout
+              </button>
             </div>
           </motion.div>
         )}
